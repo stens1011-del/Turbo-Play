@@ -454,16 +454,63 @@ main {
   background: linear-gradient(145deg, #0c2b42, #061827);
   border: 1px solid #175078;
   border-radius: 10px;
-  padding: 25px;
+  padding: 22px;
 }
 
-.news-panel h2 {
-  margin-top: 0;
+.news-project + .news-project {
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid #17435e;
 }
 
-.news-panel p {
-  color: #c0d3e1;
+.news-project-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: #eaf8ff;
+  font-size: 17px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.news-card {
+  min-width: 0;
+  padding: 17px;
+  border-radius: 9px;
+  border: 1px solid #174b69;
+  background: linear-gradient(145deg, #0b2940, #061827);
+  box-shadow: inset 0 1px 0 #ffffff08;
+}
+
+.news-date {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  margin-bottom: 9px;
+}
+
+.news-card h3 {
+  color: #f0f9ff;
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+
+.news-card p {
+  color: #b7cddd;
+  font-size: 12px;
   line-height: 1.7;
+  margin: 8px 0 0;
+}
+
+@media(max-width: 650px) {
+  .news-grid { grid-template-columns: 1fr; }
 }
 
 /* FOOTER */
@@ -720,12 +767,9 @@ footer {
       </p>
 
       <div class="actions">
-        <!-- TODO: В будущем добавить сюда рабочую ссылку на скачивание Win OS.
-             Для активации заменить span на ссылку:
-             <a class="primary" href="ССЫЛКА_НА_ФАЙЛ" download>↓ &nbsp; Скачать Win OS</a>
-        -->
 
-        <span class="primary" aria-disabled="true">↓ &nbsp; Скоро...</span>
+
+        <a class="primary" href="https://drive.google.com/file/d/1pO_UrapNZnZSJCHgDpse3CobzPsMwMNq/view?usp=sharing" target="_blank" rel="noopener">↓ &nbsp; Скачать Win OS</a>
 
         <a class="secondary"
            href="https://vk.ru/topic-241007421_69975256?offset=0"
@@ -786,6 +830,15 @@ footer {
       <div class="spec"><span>DirectX</span><strong>Версия 11</strong></div>
     </div>
 
+  </div>
+
+  <div class="section-head"><h2>Новости Win OS</h2><span class="muted">Последние события</span></div>
+  <div class="news-grid">
+    <article class="news-card">
+      <div class="news-date">21.12.2026</div>
+      <h3>🚀 WIN OS ГОТОВА НА 99%!</h3>
+      <p>Основная работа завершена. Сейчас мы готовим проект к первому релизу и завершаем последние детали. Совсем скоро можно будет попробовать Win OS! 💙</p>
+    </article>
   </div>
 </section>
 
@@ -872,6 +925,15 @@ footer {
     </div>
 
   </div>
+
+  <div class="section-head"><h2>Новости BS:CO</h2><span class="muted">Последние события</span></div>
+  <div class="news-grid">
+    <article class="news-card">
+      <div class="news-date">21.12.2026</div>
+      <h3>🎮 СЕРВЕРЫ BS:CO ПРОДОЛЖАЮТ РАБОТАТЬ</h3>
+      <p>Активная поддержка игры прекращена, но серверы остаются доступны. Спасибо каждому, кто играл и поддерживал Block-Strike: Classic Offensive! 💙</p>
+    </article>
+  </div>
 </section>
 
 <!-- LORD OF STRIKE -->
@@ -941,6 +1003,15 @@ footer {
       <div class="spec"><span>Интернет-Соединение</span><strong>Необходимо</strong></div>
       <div class="spec"><span>DirectX</span><strong>Версия 11</strong></div>
     </div>
+  </div>
+
+  <div class="section-head"><h2>Новости Lord of Strike</h2><span class="muted">Последние события</span></div>
+  <div class="news-grid">
+    <article class="news-card">
+      <div class="news-date">21.12.2026</div>
+      <h3>⚙️ LORD OF STRIKE ПЕРЕХОДИТ НА СОБСТВЕННЫЙ ДВИЖОК</h3>
+      <p>Продолжается переработка игры на собственной технологической основе. Это следующий шаг в развитии Lord of Strike — следите за обновлениями! 🔥</p>
+    </article>
   </div>
 </section>
 
@@ -1065,38 +1136,50 @@ footer {
 <!-- NEWS -->
 
 <section class="page" id="news">
-
   <div class="section-head">
-    <h2>Новости</h2>
-    <span class="muted">Обновления Turbo Play</span>
+    <h2>Новости проектов</h2>
+    <span class="muted">Обновления Mafore Entertainment</span>
   </div>
 
   <div class="news-panel">
+    <section class="news-project">
+      <h2 class="news-project-title">🪟 Win OS</h2>
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-date">21.12.2026</div>
+          <h3>🚀 WIN OS ГОТОВА НА 99% — СКОРО ПЕРВЫЙ РЕЛИЗ!</h3>
+          <p>Работа над Win OS выходит на финишную прямую! 💙 Основная часть проекта уже готова — осталось завершить последние детали и подготовить сборку.</p>
+          <p>📦 Совсем скоро состоится наш первый релиз. Спасибо всем, кто следит за разработкой и поддерживает проект! ✨</p>
+          <a class="primary" href="https://drive.google.com/file/d/1pO_UrapNZnZSJCHgDpse3CobzPsMwMNq/view?usp=sharing" target="_blank" rel="noopener">↓ Скачать Win OS</a>
+        </article>
+      </div>
+    </section>
 
-    <h2>Добро пожаловать в Turbo Play</h2>
+    <section class="news-project">
+      <h2 class="news-project-title">⚔️ Block-Strike: Classic Offensive</h2>
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-date">21.12.2026</div>
+          <h3>🛠️ BS:CO — СТАТУС ПРОЕКТА</h3>
+          <p>Активная поддержка Block-Strike: Classic Offensive прекращена, однако игровые серверы продолжают работать. 🎮</p>
+          <p>Спасибо всем игрокам, которые были частью истории BS:CO. Следите за новостями Mafore Entertainment — впереди новые этапы и проекты! 💙</p>
+        </article>
+      </div>
+    </section>
 
-  <p>LM</p>
-    <p>- Совместная работа над Майнкрафт-Сервером</p>
-    <p>LunarMystery</p>
-    </p>-----------</p>
+    <section class="news-project">
+      <h2 class="news-project-title">🐦‍🔥 Lord of Strike</h2>
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-date">21.12.2026</div>
+          <h3>🔥 LORD OF STRIKE ПОЛУЧАЕТ НОВУЮ ОСНОВУ!</h3>
+          <p>Мы продолжаем переработку Lord of Strike и переносим игру на собственный движок. Это важный этап развития проекта: впереди работа над системами игры, механиками и дальнейшими улучшениями. ⚙️</p>
+          <p>📢 Следите за обновлениями — будем делиться новостями по мере продвижения разработки!</p>
+        </article>
+      </div>
+    </section>
 
-	  
-    <p>LOS</p>
-    <p>- Переработка игры, на собственном движке!</p>
-    <p>Lord of Strike</p>
-    <p>- Скоро...</p>
-    </p>-----------</p>
-
-	  
-    <p>BS:CO</p>
-    <p>- Прекращена поддержка, но работают сервера.</p>
-
-    <a href="https://vk.ru/mafore_entertainment"
-       target="_blank" rel="noopener"
-       class="secondary">
-      Перейти в сообщество ↗
-    </a>
-
+    <a class="secondary" href="https://vk.ru/mafore_entertainment" target="_blank" rel="noopener">Сообщество Mafore Entertainment ↗</a>
   </div>
 </section>
 
