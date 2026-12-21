@@ -778,13 +778,7 @@ footer { margin-top:48px; padding:24px 0; color:#7f9bb5; border-top-color:rgba(1
 }
 
 
-/* VK community inline viewer */
-.vk-inline-viewer { margin-top:20px; padding:16px; border:1px solid rgba(69,157,210,.28); border-radius:16px; background:rgba(5,16,29,.72); }
-.vk-inline-viewer[hidden] { display:none !important; }
-.vk-inline-viewer-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
-.vk-inline-frame { display:block; width:100%; height:min(78vh,850px); min-height:560px; border:0; border-radius:12px; background:#fff; }
-.vk-inline-fallback { margin-top:10px; font-size:13px; color:var(--muted,#aab8c7); }
-@media(max-width:650px) { .vk-inline-viewer { padding:10px; } .vk-inline-frame { min-height:520px; height:70vh; } .vk-inline-viewer-head { align-items:flex-start; flex-direction:column; } }
+
 </style>
 </head>
 
@@ -1311,19 +1305,7 @@ footer { margin-top:48px; padding:24px 0; color:#7f9bb5; border-top-color:rgba(1
       </div>
     </section>
 
-    <div class="vk-inline-actions" style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-      <button class="primary" type="button" id="openVkViewer" onclick="toggleVkViewer()">🌐 Онлайн-просмотр VK на сайте</button>
-      <a class="secondary" href="https://vk.ru/mafore_entertainment" target="_blank" rel="noopener">Открыть VK отдельно ↗</a>
-    </div>
-    <div class="vk-inline-viewer" id="vkInlineViewer" hidden>
-      <div class="vk-inline-viewer-head">
-        <strong>💙 Mafore Entertainment — ВКонтакте</strong>
-        <button class="secondary" type="button" onclick="toggleVkViewer(false)">Закрыть просмотр ✕</button>
-      </div>
-      <iframe class="vk-inline-frame" src="https://vk.ru/mafore_entertainment" title="Сообщество Mafore Entertainment во ВКонтакте" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write; autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
-      <p class="vk-inline-fallback">Если ВКонтакте запрещает встроенный просмотр в вашем браузере, воспользуйтесь ссылкой «Открыть VK отдельно».</p>
-    </div>
-  </div>
+ </div>
 </section>
 
 <footer>
@@ -1358,16 +1340,6 @@ document.querySelectorAll('[data-page]').forEach(b => {
   });
 });
 
-
-function toggleVkViewer(force) {
-  const viewer = document.getElementById('vkInlineViewer');
-  const button = document.getElementById('openVkViewer');
-  if (!viewer) return;
-  const shouldOpen = typeof force === 'boolean' ? force : viewer.hidden;
-  viewer.hidden = !shouldOpen;
-  if (button) button.textContent = shouldOpen ? '🌐 Скрыть просмотр VK' : '🌐 Онлайн-просмотр VK на сайте';
-  if (shouldOpen) viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
 
 </script>
 
