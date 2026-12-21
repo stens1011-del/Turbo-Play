@@ -624,6 +624,159 @@ footer {
     text-align: left;
   }
 }
+
+/* TURBO PLAY — FULL REDESIGN */
+:root {
+  --bg:#050914; --panel:#0b1425; --panel2:#101e34; --line:#263a58;
+  --text:#f2f7ff; --muted:#9aacc4; --blue:#27b8ff; --cyan:#65e1ff;
+  --glow:rgba(39,184,255,.22);
+}
+html { scroll-behavior:smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 82% 4%, rgba(0,153,255,.17), transparent 34%),
+    radial-gradient(ellipse at 8% 52%, rgba(40,74,164,.12), transparent 38%),
+    linear-gradient(145deg,#050914,#071222 55%,#050914);
+  color:var(--text); font-size:15px; line-height:1.55;
+}
+.shell { max-width:1760px; background:rgba(5,9,20,.48); }
+.top {
+  height:76px; padding:0 clamp(16px,3vw,42px); gap:34px;
+  background:rgba(5,11,23,.88); border-bottom:1px solid rgba(95,164,218,.2);
+  box-shadow:0 12px 35px rgba(0,0,0,.2);
+}
+.brand { font-size:30px; letter-spacing:1.4px; text-shadow:0 0 24px rgba(39,184,255,.2); }
+.brand span { color:#49caff; }
+.nav { gap:8px; }
+.nav button {
+  padding:12px 18px; border-radius:12px; font-size:14px; font-weight:650;
+  border:1px solid transparent; color:#c4d5e9;
+}
+.nav button:hover,.nav button.active {
+  background:linear-gradient(135deg,rgba(16,119,177,.28),rgba(17,63,105,.48));
+  border-color:rgba(76,197,255,.42); box-shadow:0 5px 22px rgba(0,153,255,.12);
+}
+.profile { padding:9px 14px; border:1px solid rgba(132,177,218,.18); border-radius:30px; background:rgba(255,255,255,.035); }
+.layout { grid-template-columns:250px minmax(0,1fr); }
+.side {
+  padding:30px 17px; background:rgba(7,15,29,.82); border-right:1px solid rgba(95,164,218,.16);
+}
+.side h3 { margin:0 12px 15px; letter-spacing:1.5px; color:#6f91b2; }
+.side button {
+  padding:14px 14px; margin:5px 0; border-radius:11px; color:#b8c9dd; font-size:14px;
+}
+.side button:hover,.side button.active {
+  background:linear-gradient(100deg,rgba(16,132,191,.22),rgba(18,54,91,.2));
+  box-shadow:inset 3px 0 #3bc7ff; color:#fff;
+}
+.side .tiny { margin:26px 8px 8px; padding:22px 5px 9px; color:#6685a4; }
+.side .slogan { margin:32px 10px 0; color:#7897b8; }
+main { padding:clamp(20px,3vw,42px); min-width:0; }
+.tabs { gap:10px; margin-bottom:25px; border-bottom-color:rgba(105,165,216,.2); }
+.tab { padding:12px 20px; border-radius:11px 11px 0 0; font-weight:650; }
+.tab:hover,.tab.active { background:rgba(12,115,171,.2); border-color:rgba(57,188,255,.38); }
+.hero {
+  min-height:340px; padding:clamp(28px,4vw,54px); border-radius:22px;
+  border:1px solid rgba(72,174,238,.32);
+  background:
+    radial-gradient(circle at 82% 50%,rgba(0,165,255,.22),transparent 26%),
+    radial-gradient(circle at 92% 10%,rgba(57,99,220,.2),transparent 35%),
+    linear-gradient(115deg,#091326 0%,#0b2440 55%,#091326 100%);
+  box-shadow:0 22px 65px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.hero:before { width:430px; height:430px; right:5%; top:-45px; border-color:rgba(84,206,255,.18); box-shadow:0 0 90px rgba(0,153,255,.15),inset 0 0 80px rgba(0,153,255,.1); }
+.hero:after { right:11%; font-size:clamp(115px,17vw,230px); filter:drop-shadow(0 10px 35px rgba(0,178,255,.45)); }
+.hero-copy { max-width:650px; }
+.eyebrow { padding:8px 15px; background:rgba(0,156,219,.12); border-color:rgba(62,202,255,.35); font-size:11px; letter-spacing:1.6px; }
+.hero h1 { font-size:clamp(38px,4.4vw,60px); line-height:1.04; letter-spacing:-1.5px; text-shadow:0 7px 30px rgba(0,0,0,.25); }
+.hero h1 span { color:#53caff; }
+.hero p { font-size:16px; line-height:1.75; color:#c0d5e9; }
+.primary,.secondary {
+  min-height:46px; padding:13px 21px; border-radius:12px; font-size:14px;
+  font-weight:750; letter-spacing:.1px;
+}
+.primary { background:linear-gradient(135deg,#27c4ff,#0878cf); border:1px solid #68dfff; box-shadow:0 9px 25px rgba(0,153,255,.2); }
+.primary:hover { transform:translateY(-3px); box-shadow:0 13px 30px rgba(0,174,255,.3); }
+.secondary { background:rgba(17,43,69,.78); border:1px solid rgba(80,166,218,.45); color:#e4f4ff; }
+.secondary:hover { background:rgba(21,83,124,.72); border-color:#4bcaff; transform:translateY(-2px); }
+.section-head { margin:38px 3px 18px; }
+.section-head h2 { font-size:23px; letter-spacing:-.3px; }
+.muted { color:#829bb7; font-size:13px; }
+.cards { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
+.card {
+  border-radius:17px; background:linear-gradient(150deg,rgba(17,42,68,.96),rgba(8,19,35,.98));
+  border:1px solid rgba(86,151,202,.22); box-shadow:0 12px 32px rgba(0,0,0,.15);
+}
+.card:hover { transform:translateY(-6px); border-color:rgba(56,194,255,.65); box-shadow:0 18px 38px rgba(0,127,204,.14); }
+.card-art {
+  height:150px; margin:10px; border-radius:12px; position:relative; overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#176eaa,#102e50 56%,#09182c);
+  font-size:clamp(25px,3vw,36px); letter-spacing:-.8px;
+}
+.card-art:after { content:""; position:absolute; inset:auto -10% -55% -10%; height:100%; background:radial-gradient(ellipse,rgba(49,199,255,.22),transparent 65%); pointer-events:none; }
+.card-body { padding:12px 17px 19px; }
+.card h3 { font-size:17px; margin-bottom:8px; }
+.card p { font-size:13px; line-height:1.65; color:#a9bdd2; }
+.page-button { margin-top:17px; }
+.details { gap:20px; align-items:start; }
+.info-panel,.news-panel {
+  border-radius:17px; padding:clamp(18px,2.2vw,28px);
+  background:linear-gradient(145deg,rgba(16,37,61,.96),rgba(8,18,33,.98));
+  border:1px solid rgba(83,151,204,.24); box-shadow:0 12px 32px rgba(0,0,0,.12);
+}
+.info-panel h2 { font-size:19px; margin-bottom:17px; }
+.info-panel p { color:#c0d0e0; line-height:1.8; }
+.spec { padding:13px 0; border-bottom-color:rgba(111,157,196,.16); font-size:13px; }
+.spec strong { color:#edf7ff; line-height:1.55; }
+.notice { color:#8da9c3; }
+.news-project + .news-project { margin-top:30px; padding-top:27px; border-top-color:rgba(111,157,196,.2); }
+.news-project-title { font-size:19px; margin-bottom:17px; }
+.news-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:16px; }
+.news-card { border-radius:14px; padding:21px; background:linear-gradient(145deg,rgba(16,45,71,.94),rgba(8,20,36,.98)); border-color:rgba(69,157,210,.24); }
+.news-date { font-size:12px; }
+.news-card h3 { font-size:16px; line-height:1.5; }
+.news-card p { font-size:13px; line-height:1.75; }
+.news-card .primary { margin-top:17px; }
+footer { margin-top:48px; padding:24px 0; color:#7f9bb5; border-top-color:rgba(111,157,196,.2); }
+.card-meta { color:#69cfff !important; font-weight:700; margin-top:8px !important; }
+@media(max-width:900px) {
+  .layout { grid-template-columns:1fr; }
+  .side { display:none; }
+  .top { gap:16px; }
+  main { padding:22px; }
+  .hero { min-height:320px; }
+  .details { grid-template-columns:1fr; }
+}
+@media(max-width:650px) {
+  .top { height:auto; min-height:unset; flex-wrap:wrap; padding:12px 15px; gap:9px; }
+  .brand { width:auto; font-size:25px; margin-right:auto; }
+  .profile { display:none; }
+  .nav { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .nav button { padding:10px 6px; font-size:12px; white-space:nowrap; }
+  main { padding:17px 13px 30px; }
+  .tabs { overflow-x:auto; }
+  .tab { white-space:nowrap; padding:11px 15px; }
+  .hero { min-height:300px; padding:24px 20px; border-radius:17px; }
+  .hero:before { width:280px; height:280px; right:-100px; top:5px; }
+  .hero:after { right:-18px; top:68%; font-size:115px; opacity:.22; }
+  .hero-copy { max-width:100%; }
+  .hero h1 { font-size:clamp(34px,9vw,46px); }
+  .hero p { font-size:14px; }
+  .actions { gap:9px; }
+  .primary,.secondary { padding:12px 15px; min-height:44px; }
+  .section-head { margin:29px 2px 15px; }
+  .section-head h2 { font-size:20px; }
+  .cards { grid-template-columns:1fr; gap:14px; }
+  .card-art { height:135px; }
+  .info-panel,.news-panel { padding:18px; }
+  .spec { gap:6px; }
+  .spec strong { text-align:left; overflow-wrap:anywhere; }
+  .news-grid { grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; }
+}
+
 </style>
 </head>
 
@@ -941,31 +1094,16 @@ footer {
       <h2>Описание Lord of Strike</h2>
       
 
-<p>Lord of Strike — это немного переработанная версия BS:CO на движке Ravlik. Это динамичный шутер с видом сверху, в котором игроки сражаются за Спецназ 2 на 2.<p>
-
-<p>Выбирай оружие, вступай в бой вместе с командой и докажи, что достоин стать лучшим!<p>
-
-<p>Режимы игры<p>
-
-<p>Подбор матча 2 на 2 — сражайся с другими игроками в командных поединках.<p>
-
-<p>Рейтинговый режим — соревнуйся за рейтинг, побеждай и поднимайся по званиям.<p>
-
-<p>Тренировка с ботами — оттачивай навыки и готовься к настоящим сражениям.<p>
-
-<p>Развитие игрока<p>
-
-<p>Выбирай оружие под свой стиль игры.<p>
-
-<p>Повышай свой уровень.<p>
-
-<p>Зарабатывай новые звания.<p>
-
-<p>Поднимайся в рейтинге и доказывай своё превосходство.<p>
-
-<p>Стань легендой<p>
-
-<p>Каждый матч — это проверка твоей реакции, тактики и командной работы. Здесь недостаточно просто стрелять: нужно думать, действовать сообща и побеждать.<p>
+<p>Lord of Strike — это переработанная версия BS:CO на движке Ravlik. Динамичный шутер с видом сверху, в котором игроки сражаются за спецназ в формате 2 на 2.</p>
+      <p>Выбирай оружие, вступай в бой вместе с командой и докажи, что достоин стать лучшим!</p>
+      <h3>Режимы игры</h3>
+      <p><strong>Подбор матча 2 на 2</strong> — сражайся с другими игроками в командных поединках.</p>
+      <p><strong>Рейтинговый режим</strong> — соревнуйся за рейтинг, побеждай и поднимайся по званиям.</p>
+      <p><strong>Тренировка с ботами</strong> — оттачивай навыки и готовься к настоящим сражениям.</p>
+      <h3>Развитие игрока</h3>
+      <p>Выбирай оружие под свой стиль игры, повышай уровень, зарабатывай новые звания и поднимайся в рейтинге.</p>
+      <h3>Стань легендой</h3>
+      <p>Каждый матч — это проверка твоей реакции, тактики и командной работы. Здесь недостаточно просто стрелять: нужно думать, действовать сообща и побеждать.</p>
     </div>
     <div class="info-panel">
       <h2>Информация и системные требования</h2>
@@ -1076,8 +1214,8 @@ footer {
       <div class="card-art">▦ WIN OS</div>
       <div class="card-body">
         <h3>Win OS</h3>
-        <p>Win OS — проект для пользователей, которым интересны
-        собственная цифровая среда, приложения и игровые возможности. </p></p></h3>Версия 27H1.beta</p>
+        <p>Win OS — проект для пользователей, которым интересны собственная цифровая среда, приложения и игровые возможности.</p>
+        <p class="card-meta">Версия 27H1.beta</p>
         <button class="secondary page-button" onclick="showPage('winos')">
           Подробнее
         </button>
@@ -1089,7 +1227,7 @@ footer {
       <div class="card-body">
         <h3>Block-Strike: Classic Offensive</h3>
         <p>Динамичный многопользовательский шутер для Windows.</p>
-		</p>Версия 1.4.4.</p>
+        <p class="card-meta">Версия 1.4.4</p>
         <button class="secondary page-button" onclick="showPage('bsco')">
           Подробнее
         </button>
