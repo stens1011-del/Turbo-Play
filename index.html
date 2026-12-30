@@ -68,7 +68,7 @@
 (function(){
 const pages=[...document.querySelectorAll('.page')],crumb=document.getElementById('crumb');
 const names={home:'Главная / Обзор',catalog:'Каталог проектов',about:'О платформе',news:'Новости',winos:'Проекты / Win OS',bsco:'Игры / Block-Strike: Classic Offensive',los:'Игры / Lord of Strike',lunar:'Сообщества / LunarMystery'};
-function route(){let key=location.hash.replace(/^#/, '')||'home';if(!names[key])key='home';pages.forEach(p=>p.classList.toggle('active',p.dataset.page===key));document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===key));crumb.textContent=names[key];const active=pages.find(p=>p.dataset.page===key);if(active)active.scrollTop=0;}
+function route(){let raw=location.hash.replace(/^#/, '')||'home';let key=raw.startsWith('project/')?raw.slice(8):raw;if(!names[key]){raw='home';key='home';}pages.forEach(p=>p.classList.toggle('active',p.dataset.page===key));document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===raw));crumb.textContent=names[key];const active=pages.find(p=>p.dataset.page===key);if(active)active.scrollTop=0;}
 document.addEventListener('click',e=>{const link=e.target.closest('a[data-route]');if(link){if(link.target==='_blank')return;e.preventDefault();const href=link.getAttribute('href');if(location.hash===href)route();else location.hash=href;}const card=e.target.closest('.card[data-open]');if(card&&!e.target.closest('a,button'))location.hash='project/'+card.dataset.open;});
 window.addEventListener('hashchange',route);route();
 const search=document.getElementById('search'),filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');let kind='all';
